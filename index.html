@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torneo 2027 - Mamis Hockey Neuquén</title>
+<meta name="description" content="App del Torneo 2027 - Mamis Hockey Neuquén: resultados, tablas, fixture, sanciones y disposiciones.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Torneo 2027 - Mamis Hockey Neuquén">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#34329a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // Página de entrada del Torneo 2027 - Mamis Hockey Neuquén.
+  // En iPhone/iPad le da a la app el ícono con el logo (Google Apps Script no deja ponerlo) y muestra la app adentro.
+  // En Android y en la computadora va directo a la app de siempre: ahí el ícono ya sale bien
+  // y, si Chrome tiene varias cuentas de Google abiertas, Google no deja mostrar la app adentro de otra página.
+  var APP = 'https://script.google.com/macros/s/AKfycbwG9SsLkKiIaEEeGl5xSTT4k_DDPDaLU5O_bOkc_tpPAnTxr7JjNiC9jtnJFayTaS0Wpw/exec';
+  var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) location.replace(APP);
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1850; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .aviso { font: 16px system-ui, sans-serif; color: #fff; padding: 24px; text-align: center; }
+  .aviso a { color: #dceb56; }
+</style>
+</head>
+<body>
+<p class="aviso" id="cargando">Abriendo la app… Si no abre, tocá <a href="https://script.google.com/macros/s/AKfycbwG9SsLkKiIaEEeGl5xSTT4k_DDPDaLU5O_bOkc_tpPAnTxr7JjNiC9jtnJFayTaS0Wpw/exec">este link</a>.</p>
+<script>
+  if (ios) {
+    var f = document.createElement('iframe');
+    f.src = APP;
+    f.title = 'Torneo 2027 - Mamis Hockey Neuquén';
+    f.setAttribute('allow', 'clipboard-write; web-share; geolocation; fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    document.body.appendChild(f);
+  }
+</script>
+</body>
+</html>
