@@ -20,7 +20,9 @@
   // En Android y en la computadora va directo a la app de siempre.
   var APP = 'https://script.google.com/macros/s/AKfycbwG9SsLkKiIaEEeGl5xSTT4k_DDPDaLU5O_bOkc_tpPAnTxr7JjNiC9jtnJFayTaS0Wpw/exec';
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios) location.replace(APP);
+  // Solicitar HTML nuevo a Google al abrir la app, sin borrar credenciales ni preferencias.
+  var freshApp = function () { return APP + '?r=' + Date.now(); };
+  if (!ios) location.replace(freshApp());
 </script>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1850; }
@@ -39,6 +41,7 @@
   if (ios) {
     // Lo que la app guarda en el celular: queda en esta página (con el prefijo cp:)
     var PREF = 'cp:';
+    var appSource = null, appOrigin = '', versionRefrescada = 0;
     var todo = function () {
       var d = {};
       try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i);
@@ -49,13 +52,26 @@
       var m = e.data;
       if (!m || typeof m !== 'object' || !m.cpStore) return;
       if (!/\.googleusercontent\.com$/.test(e.origin)) return;      // solo la app del torneo
-      if (m.cpStore === 'hola' && e.source) e.source.postMessage({ cpStore: 'datos', datos: todo() }, '*');
+      if (m.cpStore === 'hola' && e.source) {
+        appSource = e.source; appOrigin = e.origin;
+        e.source.postMessage({ cpStore: 'datos', datos: todo() }, e.origin);
+      }
+      // Solo la instancia de la app que realizó el saludo puede pedir recargar.
+      // El propio cliente comprueba que no haya una carga o edición en curso.
+      if (m.cpStore === 'actualizarApp' && e.source === appSource && e.origin === appOrigin) {
+        var v = Number(m.version);
+        if (Number.isSafeInteger(v) && v > versionRefrescada && f) {
+          versionRefrescada = v; appSource = null; appOrigin = '';
+          f.src = freshApp();
+        }
+        return;
+      }
       if (m.cpStore === 'set' && typeof m.k === 'string') {
         try { if (m.v === null || m.v === undefined) localStorage.removeItem(PREF + m.k); else localStorage.setItem(PREF + m.k, JSON.stringify(m.v)); } catch (e) {}
       }
     });
     var f = document.createElement('iframe');
-    f.src = APP;
+    f.src = freshApp();
     f.title = 'Torneo 2027 - Mamis Hockey Neuquén';
     f.setAttribute('allow', 'clipboard-write; web-share; geolocation; fullscreen');
     f.setAttribute('allowfullscreen', '');
